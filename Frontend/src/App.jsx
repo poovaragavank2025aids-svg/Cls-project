@@ -8,6 +8,13 @@ import Dashboard from "./pages/dashboard";
 import Calendar from "./pages/calendar";
 import Settings from "./pages/settings";  
 import Register from "./pages/register";  
+import Admin from "./pages/Admin/adminlayout";
+import Adminuserdetails from "./pages/Admin/adminuserdetails";
+import Adminlayout from "./pages/Admin/adminlayout"; 
+import Admindashboard from "./pages/Admin/admindashboard";
+import Adminsettings from "./pages/Admin/adminsettings";
+
+
 function App() {
   return (
     <BrowserRouter>
@@ -21,6 +28,11 @@ function App() {
       <Route path="/calendar" element={<Calendar/>} />
       <Route path="/settings" element={<Settings/>} />
       <Route path="/register" element={<Register/>} />
+      <Route path="/admin" element={<Admin/>} />
+       <Route path="/adminlayout" element={<Adminlayout/>} />
+       <Route path="admindashboard" element={<Admindashboard/>}/>
+       <Route path="adminuserdetails" element={<Adminuserdetails/>}/>
+       <Route path="adminsettings" element={<Adminsettings/>}/>
      </Routes>
     </BrowserRouter>
    
