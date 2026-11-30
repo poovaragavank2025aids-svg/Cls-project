@@ -1,60 +1,43 @@
-import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom';
-function Login() {
- // const [email, setEmail] = useState("")
-  // const [password, setPassword] = useState("")
- // const [formdata,setFormdata]=useState({
- //   username:"",
-  //  password:""
-  // })
+import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import API from "../components/api";
+function Login(){
+      //const[email, setEmail] = useState("");
+  //const[password, setPassword] = useState("");
+      const location=useLocation();
+  const navigate=useNavigate();
   const [logindata,setLogindata]=useState({
-    username:"",
+    email:"",
     password:""
   })
-  const navigate=useNavigate();
-const location=useLocation();
+  function handleChange (e) {
 
-/*  function handleChange(e){
     e.preventDefault();
-    setFormdata({
-      ...formdata,
-      [e.target.name]:e.target.value
-    })
-  }
-    */
-    function handleChange(e){
-    e.preventDefault();
-    setLogindata({
-      ...logindata,
-      [e.target.name]:e.target.value
-    })
+    setLogindata({...logindata,
+      [e.target.name]:e.target.value})
   }
 
-  function handlesubmit(event) {
-    event.preventDefault()
-    console.log("Login Page:",logindata)
-    const registerdata = location.state;
-    console.log("registration page",registerdata)
-    console.log("login page",logindata)
+  const handleSubmit=async(Event)=>{
+    Event.preventDefault();
+   try{
+    const response= await API.post("/api/users/login",logindata)
+    if (response.data.success===true){
+      alert("login success");
+      navigate("/dashboard",{state:response.data.user})
 
-    if(logindata.username===registerdata.name && logindata.password===registerdata.password)
-      navigate("/dashboard",{
-    state:logindata
-  })
-  else{
-    console.log("invalid credentials")
+    }
+
+   }catch(error){
+    console.log(error.response.data)
+   }
+
+
   }
-   // console.log("Email:", email)
-   // console.log("Password:", password)
-   // alert("Login button clicked successfully!")
-    //navigate("/dashboard",{
-    //  state:formdata
-    //})
-  }
+
 
   return (
     <div>
-      <form onSubmit={handlesubmit}>
+      <form onSubmit={handleSubmit}>
         <label>Username</label><br/>
         <input type="text" placeholder="Enter username"  name="username" onChange={handleChange}/><br/><br/>
         <label>Password</label><br/>
