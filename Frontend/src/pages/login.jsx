@@ -1,55 +1,79 @@
-import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
-import API from '../components/api'
-
-function Login() {
-
-    //const [email, setEmail] = useState("")
-    //const [password, setPassword] = useState("")
-
+import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import API from '../../schemas/api'
+import {jwtDecode} from "jwt-decode"
+function Login(){
+    //const[username,setUsername]=useState("");
+    //const[email,setEmail]=useState("");
+    //const[password,setPassword]=useState("");
+    
     const navigate = useNavigate()
 
-    const[logindata,setLogindata] = useState({
+    const[formdata,setFormdata] = useState({
+        username:"",
         email:"",
         password:""
+
     })
-    const location = useLocation()
-    const registerdata = location.state
 
     function handleChange(e){
         e.preventDefault();
-        setLogindata({
-            ...logindata,
+        setFormdata({
+            ...formdata,
             [e.target.name]:e.target.value
         })
     }
 
-    const handleSubmit = async (event) => {
+
+
+
+
+  const loginSubmit = async (event) => {
         event.preventDefault();
         try{
-           const response = await API.post("/api/users/login", logindata)
-           if(response.data.success === true){
-               alert("login success");
-             navigate("/dashboard",{state: response.user.data})
-           }
-       } catch(error){
-         console.log(error.response.data);
-      }
+            const response = await API.post("/api/auth/login", formdata)
+            if(response.data.success === true){
+                 localStorage.setItem("token",response.data.token)
+                const decode = jwtDecode(response.data.token)
+                if(decode.role == "admin"){
+                    alert("login successfull")
+                    navigate("/adminuserdetails"),{state:response.data.user}
+                }else{
+                    alert("login successfull")
+                    navigate("./dashboard"),{state:response.data.user}
+                }
+            }
+        } catch(error){
+            console.log(error.response.data);
+        }
     };
 
+return(
+    <div className="min-h-screen flex items-center justify-center bg-[#E8EFF7] p-4">
+     <div  className="w-full max-w-md bg-white p-8 rounded-xl shadow-lg">
+        <h1 className="text-2xl font-bold text-center text-gray-800 mb-2">ProductReviews</h1>
+        <p className="text-center text-gray-500 text-sm mb-6">honest review for the products...</p>
+        <br></br>
 
-
-  return (
-    <div>
-      <form onSubmit={handleSubmit}>
-        <label>email</label><br/>
-        <input type="email" placeholder="Enter email"  name="email" onChange={handleChange}/><br/><br/>
-        <label>Password</label><br/>
-        <input type="password" placeholder="Enter password"  name="password" onChange={handleChange}/><br/><br/>
-        <button type="submit">Submit</button>
-      </form>
+        <form onSubmit={loginSubmit}>
+            <label className="block text-gray-700 font-medium mb-2">UserName:</label>
+            <input type ="text" required id ="username"placeholder="Enter your usnername." name="username" onChange={handleChange} className="w-11/12 border rounded-full p-2"/>
+             <br></br>
+              <br></br>
+             <label>Email:</label>
+            <input type ="email" required id = "email" placeholder="Enter your email id." name="email" onChange={handleChange} className="w-11/12 border rounded-full p-2"/>
+            <br></br>
+             <br></br>
+            <label>Passcode:</label>
+            <input type ="password" required id = "password" placeholder="Enter your Password." name="password" onChange={handleChange} className="w-11/12 border rounded-full p-2"/>
+               <br></br>
+                <br></br>
+            <button type = "submit"  className="w-full bg-indigo-600 hover:bg-indigo-700 text-white p-2 rounded-lg">Login</button>
+        </form>
+        </div>
     </div>
-  )
+
+);
 }
 
 export default Login
