@@ -6,4 +6,5 @@ const { registerUser, loginuser } = require("../controller/usercontroller")
 router.post("/register", registerUser);
 router.post("/login", loginuser);
 
+
 module.exports = router;

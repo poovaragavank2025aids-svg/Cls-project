@@ -7,4 +7,5 @@ const authorizedrole = require("../middleware/rolemiddleware")
 
 router.post("/register",registerUser);
 
+
 router.post("/login", loginUser);
